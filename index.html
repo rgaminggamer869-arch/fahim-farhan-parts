@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ফাহিম ফারহান ট্রাক্টর পার্টস এন্ড মবিল</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --accent: #ea580c;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+
+    /* হেডার */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, var(--primary) 100%);
+      color: #ffffff;
+      padding: 20px 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 1.3rem; letter-spacing: -0.2px; }
+    .brand p { margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; }
+
+    /* কন্টেইনার ও কার্ড */
+    .container { max-width: 900px; margin: 20px auto; padding: 0 14px; }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .card h3 { margin: 0 0 14px; font-size: 1.1rem; color: var(--primary); }
+
+    /* ইনপুট ও বাটন */
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 1rem;
+      margin-bottom: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #f8fafc;
+    }
+    input:focus {
+      border-color: var(--primary-light);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    input[type="file"] {
+      padding: 10px;
+      background: #fff;
+      font-size: 0.92rem;
+    }
+    .search-input {
+      font-size: 1.05rem;
+      padding: 13px 16px;
+      border-color: #cbd5e1;
+      background: #fff;
+    }
+
+    .file-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .preview-box {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .preview-img {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    button {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    button:active { transform: scale(0.97); }
+    .btn-login { background: var(--accent); color: #fff; }
+    .btn-primary { background: var(--primary-light); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warning { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; padding: 7px 12px; font-size: 0.85rem; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 7px 12px; font-size: 0.85rem; }
+    .btn-logout { background: #dc2626; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hidden { display: none !important; }
+    .msg { font-size: 0.9rem; margin-top: 8px; color: var(--success); font-weight: 500; }
+    .err { color: var(--danger); }
+
+    /* প্রোডাক্ট লিস্ট আইটেম — নাম, দাম ও ছবি লেআউট */
+    .product-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .product-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary-light);
+      border-radius: 12px;
+      background: #ffffff;
+      flex-wrap: wrap;
+    }
+    .product-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex: 1;
+      min-width: 220px;
+      flex-wrap: wrap;
+    }
+    .product-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 170px;
+    }
+    .product-thumb {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      flex-shrink: 0;
+    }
+    .product-no-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .product-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .item-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .product-name {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.35;
+    }
+    .price-box {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border: 1px solid #fed7aa;
+      color: #c2410c;
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 28px 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+      padding: 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>ফাহিম ফারহান ট্রাক্টর পার্টস এন্ড মবিল</h1>
+        <p>সকল প্রকার ট্রাক্টর পার্টস ও মবিলের সঠিক দাম জানুন</p>
+      </div>
+      <div>
+        <button id="openLoginBtn" class="btn-login">অ্যাডমিন</button>
+        <button id="logoutBtn" class="btn-logout hidden">লগআউট</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- অ্যাডমিন লগইন বক্স -->
+    <div id="loginBox" class="card hidden">
+      <h3>অ্যাডমিন লগইন</h3>
+      <input type="email" id="emailInput" value="riyadbabu869@gmail.com" placeholder="অ্যাডমিন ইমেইল" />
+      <input type="password" id="passwordInput" placeholder="পাসওয়ার্ড লিখুন" />
+      <button id="loginBtn" class="btn-primary">প্রবেশ করুন</button>
+      <div id="loginMsg" class="msg err"></div>
+    </div>
+
+    <!-- অ্যাডমিন প্রোডাক্ট ম্যানেজমেন্ট প্যানেল -->
+    <div id="adminBox" class="card hidden">
+      <h3 id="formTitle">নতুন পণ্য যোগ করুন</h3>
+      <input type="hidden" id="editKey" />
+      <input type="text" id="nameInput" placeholder="পণ্যের নাম (যেমন: ইঞ্জিন অয়েল ২০ডব্লিউ-৫০)" />
+      <input type="number" id="priceInput" placeholder="মূল্য (টাকায়)" />
+
+      <label class="file-label" for="imageInput">মালের ছবি (ঐচ্ছিক — গ্যালারি থেকে সিলেক্ট করুন)</label>
+      <input type="file" id="imageInput" accept="image/*" />
+
+      <div id="previewBox" class="preview-box hidden">
+        <img id="previewImg" class="preview-img" src="" alt="ছবির প্রিভিউ" />
+        <button type="button" id="removeImgBtn" class="btn-secondary btn-sm">ছবি সরান</button>
+      </div>
+
+      <div class="actions">
+        <button id="saveBtn" class="btn-success">তালিকায় সেভ করুন</button>
+        <button id="cancelBtn" class="btn-secondary hidden">বাতিল</button>
+      </div>
+      <div id="adminMsg" class="msg"></div>
+    </div>
+
+    <!-- কাস্টমার সার্চ ও প্রোডাক্ট লিস্ট -->
+    <div class="card">
+      <h3>আমাদের পণ্যের তালিকা</h3>
+      <input type="text" id="searchBox" class="search-input" placeholder="🔍 পণ্যের নাম লিখে খুঁজুন..." />
+      <div id="listContainer" class="product-grid">
+        <div class="empty-state">তালিকা লোড হচ্ছে...</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © ২০২৬ ফাহিম ফারহান ট্রাক্টর পার্টস এন্ড মবিল
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getDatabase, ref, push, set, update, remove, onValue
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAgBwrg4QeE1aZm4p20XraDxzYczg7kjEA",
+      authDomain: "fahim-farhan-parts.firebaseapp.com",
+      databaseURL: "https://fahim-farhan-parts-default-rtdb.firebaseio.com",
+      projectId: "fahim-farhan-parts",
+      storageBucket: "fahim-farhan-parts.firebasestorage.app",
+      messagingSenderId: "1044196306434",
+      appId: "1:1044196306434:web:b066c6365ea3f10484811b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const productsRef = ref(db, "products");
+
+    const ADMIN_EMAIL = "riyadbabu869@gmail.com";
+    let isAdmin = false;
+    let items = [];
+    let unsubscribeProducts = null;
+    let currentImageData = "";
+
+    const openLoginBtn = document.getElementById("openLoginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const loginBox = document.getElementById("loginBox");
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginMsg = document.getElementById("loginMsg");
+
+    const adminBox = document.getElementById("adminBox");
+    const formTitle = document.getElementById("formTitle");
+    const editKey = document.getElementById("editKey");
+    const nameInput = document.getElementById("nameInput");
+    const priceInput = document.getElementById("priceInput");
+    const imageInput = document.getElementById("imageInput");
+    const previewBox = document.getElementById("previewBox");
+    const previewImg = document.getElementById("previewImg");
+    const removeImgBtn = document.getElementById("removeImgBtn");
+    const saveBtn = document.getElementById("saveBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const adminMsg = document.getElementById("adminMsg");
+
+    const searchBox = document.getElementById("searchBox");
+    const listContainer = document.getElementById("listContainer");
+
+    openLoginBtn.onclick = () => {
+      loginBox.classList.toggle("hidden");
+      loginMsg.textContent = "";
+    };
+
+    loginBtn.onclick = async () => {
+      loginMsg.textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+        loginBox.classList.add("hidden");
+        passwordInput.value = "";
+      } catch {
+        loginMsg.textContent = "ইমেইল বা পাসওয়ার্ড সঠিক নয়।";
+      }
+    };
+
+    logoutBtn.onclick = async () => {
+      resetForm();
+      await signOut(auth);
+    };
+
+    function setPreview(dataUrl) {
+      currentImageData = dataUrl || "";
+      if (currentImageData) {
+        previewImg.src = currentImageData;
+        previewBox.classList.remove("hidden");
+      } else {
+        previewImg.src = "";
+        previewBox.classList.add("hidden");
+      }
+    }
+
+    removeImgBtn.onclick = () => {
+      imageInput.value = "";
+      setPreview("");
+    };
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("ছবি পড়া যাচ্ছে না।"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("সঠিক ছবি সিলেক্ট করুন।"));
+          img.onload = () => {
+            const maxDim = 480;
+            const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * ratio));
+            canvas.height = Math.max(1, Math.round(img.height * ratio));
+            const ctx = canvas.getContext("2d");
+            if (!ctx) {
+              reject(new Error("ছবি প্রসেস করা যাচ্ছে না।"));
+              return;
+            }
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            let quality = 0.72;
+            let result = canvas.toDataURL("image/jpeg", quality);
+            while (result.length > 260000 && quality > 0.3) {
+              quality -= 0.1;
+              result = canvas.toDataURL("image/jpeg", quality);
+            }
+            if (result.length > 350000) {
+              reject(new Error("ছবির সাইজ বড় হয়ে গেছে, অন্য ছবি দিন।"));
+              return;
+            }
+            resolve(result);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    imageInput.onchange = async () => {
+      adminMsg.textContent = "";
+      const file = imageInput.files && imageInput.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file);
+        setPreview(compressed);
+      } catch (err) {
+        imageInput.value = "";
+        setPreview("");
+        adminMsg.textContent = err.message || "ছবি লোড করতে সমস্যা হয়েছে।";
+      }
+    };
+
+    function resetForm() {
+      editKey.value = "";
+      nameInput.value = "";
+      priceInput.value = "";
+      imageInput.value = "";
+      setPreview("");
+      formTitle.textContent = "নতুন পণ্য যোগ করুন";
+      saveBtn.textContent = "তালিকায় সেভ করুন";
+      cancelBtn.classList.add("hidden");
+    }
+
+    cancelBtn.onclick = resetForm;
+
+    saveBtn.onclick = async () => {
+      if (!isAdmin) return;
+      const name = nameInput.value.trim();
+      const price = Number(priceInput.value);
+      if (!name || isNaN(price) || price < 0) {
+        adminMsg.textContent = "পণ্যের নাম ও সঠিক মূল্য লিখুন।";
+        return;
+      }
+
+      const payload = {
+        name,
+        price,
+        image: currentImageData || ""
+      };
+
+      try {
+        if (editKey.value) {
+          await update(ref(db, `products/${editKey.value}`), payload);
+          adminMsg.textContent = "পণ্য সফলভাবে আপডেট হয়েছে।";
+        } else {
+          await set(push(productsRef), payload);
+          adminMsg.textContent = "নতুন পণ্য তালিকায় যোগ হয়েছে।";
+        }
+        resetForm();
+      } catch {
+        adminMsg.textContent = "সেভ করতে সমস্যা হয়েছে।";
+      }
+    };
+
+    function startListener() {
+      if (unsubscribeProducts) unsubscribeProducts();
+      unsubscribeProducts = onValue(productsRef, (snap) => {
+        const raw = snap.val() || {};
+        items = Object.entries(raw).map(([id, val]) => ({
+          id,
+          name: val.name || "",
+          price: val.price ?? 0,
+          image: val.image || ""
+        }));
+        renderList();
+      });
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      isAdmin = Boolean(user && user.email === ADMIN_EMAIL);
+      adminBox.classList.toggle("hidden", !isAdmin);
+      openLoginBtn.classList.toggle("hidden", isAdmin);
+      logoutBtn.classList.toggle("hidden", !isAdmin);
+      startListener();
+      renderList();
+    });
+
+    searchBox.oninput = renderList;
+
+    function escapeText(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function isSafeImageSrc(src) {
+      return typeof src === "string" && (src.startsWith("data:image/") || src.startsWith("https://"));
+    }
+
+    function renderList() {
+      const q = searchBox.value.trim().toLowerCase();
+      const filtered = items.filter((p) => p.name.toLowerCase().includes(q));
+
+      if (!filtered.length) {
+        listContainer.innerHTML = `<div class="empty-state">কোনো পণ্য পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      listContainer.innerHTML = filtered.map((p) => {
+        const hasImg = isSafeImageSrc(p.image);
+        return `
+          <div class="product-item">
+            <div class="product-main">
+              <div class="product-left">
+                ${hasImg
+                  ? `<img class="product-thumb" src="${p.image}" alt="${escapeText(p.name)}" />`
+                  : `<div class="product-no-img">ছবি নেই</div>`
+                }
+                <div class="product-name-wrap">
+                  <span class="item-tag">মাল</span>
+                  <span class="product-name">${escapeText(p.name)}</span>
+                </div>
+              </div>
+              <div class="price-box">৳ ${Number(p.price).toLocaleString("bn-BD")}</div>
+            </div>
+            ${isAdmin ? `
+              <div class="actions">
+                <button class="btn-warning" onclick="window.editItem('${p.id}')">এডিট</button>
+                <button class="btn-danger" onclick="window.removeItem('${p.id}')">মুছুন</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.editItem = (id) => {
+      const target = items.find((p) => p.id === id);
+      if (!target) return;
+      editKey.value = target.id;
+      nameInput.value = target.name;
+      priceInput.value = target.price;
+      imageInput.value = "";
+      setPreview(isSafeImageSrc(target.image) ? target.image : "");
+      formTitle.textContent = "পণ্য এডিট করুন";
+      saveBtn.textContent = "আপডেট করুন";
+      cancelBtn.classList.remove("hidden");
+      adminBox.scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.removeItem = async (id) => {
+      if (!isAdmin) return;
+      try {
+        await remove(ref(db, `products/${id}`));
+        adminMsg.textContent = "পণ্য তালিকা থেকে মুছে ফেলা হয়েছে।";
+      } catch {
+        adminMsg.textContent = "মুছতে সমস্যা হয়েছে।";
+      }
+    };
+  </script>
+</body>
+</html>
